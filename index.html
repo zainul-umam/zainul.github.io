@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M. Zainul Umam — IT Support & Hardware Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:      #09090e;
+    --surface: #101018;
+    --surf2:   #15151f;
+    --border:  rgba(255,255,255,0.07);
+    --text:    #e6e6f0;
+    --muted:   #72728a;
+    --accent:  #4f8aff;
+    --accent2: #00dba8;
+    --glow:    rgba(79,138,255,0.13);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;line-height:1.7;overflow-x:hidden}
+
+  /* noise */
+  body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:999;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    opacity:0.5}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 5%;background:rgba(9,9,14,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+  .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.05rem;color:var(--text);text-decoration:none;letter-spacing:-.02em}
+  .logo em{color:var(--accent);font-style:normal}
+  .nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:.86rem;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{background:var(--accent);color:#fff !important;padding:.42rem 1.1rem;border-radius:6px;font-weight:600 !important}
+  .nav-cta:hover{opacity:.85}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+  .hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:transform .3s,opacity .3s}
+
+  /* HERO */
+  #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:9rem 5% 5rem;position:relative;overflow:hidden}
+  .blob{position:absolute;top:-15%;right:-8%;width:55vw;height:55vw;max-width:700px;border-radius:50%;background:radial-gradient(circle,rgba(79,138,255,.10) 0%,transparent 68%);pointer-events:none}
+  .blob2{position:absolute;bottom:5%;left:-5%;width:35vw;height:35vw;max-width:450px;border-radius:50%;background:radial-gradient(circle,rgba(0,219,168,.07) 0%,transparent 70%);pointer-events:none}
+  .badge{display:inline-flex;align-items:center;gap:.45rem;background:rgba(79,138,255,.1);border:1px solid rgba(79,138,255,.22);color:var(--accent);padding:.32rem .9rem;border-radius:100px;font-size:.78rem;font-weight:500;width:fit-content;margin-bottom:1.4rem;animation:up .6s ease both}
+  .badge::before{content:'●';font-size:.45rem;animation:blink 2s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  .hero-title{font-family:'Syne',sans-serif;font-size:clamp(2.8rem,6.5vw,6rem);font-weight:800;line-height:1.0;letter-spacing:-.04em;animation:up .7s .08s ease both}
+  .hero-title .blue{color:var(--accent)}
+  .hero-role{font-size:clamp(1rem,1.8vw,1.2rem);color:var(--muted);margin-top:.6rem;font-weight:300;animation:up .7s .15s ease both}
+  .hero-role strong{color:var(--text);font-weight:500}
+  .hero-desc{max-width:520px;color:var(--muted);margin-top:1.4rem;font-size:.97rem;line-height:1.65;animation:up .7s .22s ease both}
+  .hero-btns{display:flex;gap:1rem;margin-top:2.2rem;flex-wrap:wrap;animation:up .7s .3s ease both}
+  .btn{padding:.72rem 1.7rem;border-radius:8px;text-decoration:none;font-weight:600;font-size:.88rem;transition:transform .2s,box-shadow .2s,opacity .2s;display:inline-flex;align-items:center;gap:.5rem}
+  .btn-solid{background:var(--accent);color:#fff;box-shadow:0 0 22px rgba(79,138,255,.3)}
+  .btn-solid:hover{transform:translateY(-2px);box-shadow:0 0 32px rgba(79,138,255,.5)}
+  .btn-ghost{border:1px solid var(--border);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent);background:var(--glow)}
+  .hero-stats{display:flex;gap:2.5rem;margin-top:3.5rem;padding-top:2rem;border-top:1px solid var(--border);flex-wrap:wrap;animation:up .7s .38s ease both}
+  .stat-val{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;line-height:1}
+  .stat-val sup{color:var(--accent);font-size:1rem}
+  .stat-lbl{color:var(--muted);font-size:.78rem;margin-top:.25rem}
+  @keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+  /* SECTIONS */
+  section{padding:5.5rem 5%}
+  .sec-label{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem}
+  .sec-title{font-family:'Syne',sans-serif;font-size:clamp(1.7rem,3.2vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.12;margin-bottom:.9rem}
+  .sec-desc{color:var(--muted);max-width:540px;font-size:.97rem}
+
+  /* SKILLS */
+  #skills{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .skills-intro{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+  .core-list{margin-top:2.5rem;display:flex;flex-direction:column;gap:.9rem}
+  .core-item{display:flex;align-items:flex-start;gap:1rem;background:var(--surf2);border:1px solid var(--border);border-radius:11px;padding:1.1rem 1.3rem;transition:border-color .25s,transform .25s}
+  .core-item:hover{border-color:rgba(79,138,255,.3);transform:translateX(4px)}
+  .core-icon{font-size:1.3rem;flex-shrink:0;margin-top:.05rem}
+  .core-item h4{font-size:.92rem;font-weight:600;margin-bottom:.2rem}
+  .core-item p{color:var(--muted);font-size:.82rem;line-height:1.5}
+  .skill-group{margin-bottom:1.8rem}
+  .skill-group-title{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.7rem}
+  .tag-row{display:flex;flex-wrap:wrap;gap:.45rem}
+  .tag{background:var(--surf2);border:1px solid var(--border);color:var(--text);padding:.3rem .8rem;border-radius:6px;font-size:.8rem;font-weight:500;transition:border-color .2s,color .2s;cursor:default}
+  .tag:hover{border-color:var(--accent);color:var(--accent)}
+  .tag.hi{background:rgba(79,138,255,.1);border-color:rgba(79,138,255,.3);color:var(--accent)}
+  .tag.hi2{background:rgba(0,219,168,.08);border-color:rgba(0,219,168,.25);color:var(--accent2)}
+
+  /* SERVICES */
+  .svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.2rem;margin-top:2.8rem}
+  .svc-card{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:1.7rem;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+  .svc-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+  .svc-card:hover{border-color:rgba(79,138,255,.28);transform:translateY(-4px)}
+  .svc-card:hover::after{transform:scaleX(1)}
+  .svc-icon{font-size:1.6rem;margin-bottom:1rem}
+  .svc-card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:.97rem;margin-bottom:.65rem}
+  .svc-card ul{list-style:none}
+  .svc-card li{color:var(--muted);font-size:.84rem;padding:.18rem 0}
+  .svc-card li::before{content:'→ ';color:var(--accent)}
+  .svc-note{margin-top:.8rem;font-size:.75rem;color:var(--muted);background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:6px;padding:.45rem .7rem;font-style:italic}
+
+  /* EXPERIENCE */
+  #experience{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .timeline{margin-top:2.8rem;position:relative;padding-left:2px}
+  .timeline::before{content:'';position:absolute;left:17px;top:0;bottom:0;width:1px;background:var(--border)}
+  .tl-item{display:flex;gap:1.8rem;margin-bottom:2.5rem}
+  .tl-dot{width:34px;height:34px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;position:relative;z-index:1;border:2px solid var(--accent);background:var(--bg)}
+  .tl-dot.now{background:var(--accent)}
+  .tl-body{flex:1;background:var(--surf2);border:1px solid var(--border);border-radius:13px;padding:1.5rem;transition:border-color .25s}
+  .tl-body:hover{border-color:rgba(79,138,255,.28)}
+  .tl-meta{display:flex;align-items:center;gap:.7rem;margin-bottom:.75rem;flex-wrap:wrap}
+  .tl-date{background:rgba(79,138,255,.1);color:var(--accent);padding:.18rem .65rem;border-radius:4px;font-size:.74rem;font-weight:700}
+  .tl-co{color:var(--muted);font-size:.82rem}
+  .tl-body h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1.02rem;margin-bottom:.65rem}
+  .tl-body p{color:var(--muted);font-size:.86rem;line-height:1.6}
+  .tl-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
+  .tl-tag{background:var(--surface);color:var(--muted);padding:.18rem .6rem;border-radius:4px;font-size:.74rem}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:3fr 2fr;gap:4rem;margin-top:2.8rem;align-items:start}
+  .about-body p{color:var(--muted);font-size:.94rem;margin-bottom:1rem;line-height:1.7}
+  .about-body strong{color:var(--text);font-weight:600}
+  .honesty-box{background:rgba(0,219,168,.07);border:1px solid rgba(0,219,168,.2);border-radius:11px;padding:1.2rem 1.4rem;margin-top:1.5rem}
+  .honesty-box h4{color:var(--accent2);font-size:.88rem;font-weight:700;margin-bottom:.5rem}
+  .honesty-box p{color:var(--muted);font-size:.83rem;margin:0;line-height:1.6}
+  .about-side{display:flex;flex-direction:column;gap:1.3rem}
+  .info-card{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:1.3rem}
+  .info-card h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.9rem}
+  .info-row{display:flex;justify-content:space-between;align-items:center;padding:.4rem 0;border-bottom:1px solid var(--border);font-size:.85rem}
+  .info-row:last-child{border-bottom:none}
+  .info-row span:first-child{color:var(--muted)}
+  .info-row span:last-child{font-weight:500}
+
+  /* CONTACT */
+  #contact{background:var(--surface);border-top:1px solid var(--border)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin-top:2.8rem;align-items:start}
+  .contact-links{display:flex;flex-direction:column;gap:.9rem;margin-top:1.5rem}
+  .clink{display:flex;align-items:center;gap:1rem;background:var(--surf2);border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;text-decoration:none;color:var(--text);transition:border-color .2s}
+  .clink:hover{border-color:var(--accent)}
+  .clink-icon{font-size:1.1rem;width:32px;text-align:center;flex-shrink:0}
+  .clink-lbl{color:var(--muted);font-size:.72rem;display:block;margin-bottom:.1rem}
+  .clink-val{font-size:.86rem;font-weight:500}
+  .form{display:flex;flex-direction:column;gap:.9rem}
+  .fg label{display:block;font-size:.79rem;color:var(--muted);font-weight:500;margin-bottom:.35rem}
+  .fg input,.fg textarea{width:100%;background:var(--surf2);border:1px solid var(--border);border-radius:8px;padding:.78rem 1rem;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.88rem;outline:none;transition:border-color .2s;resize:vertical}
+  .fg input:focus,.fg textarea:focus{border-color:var(--accent)}
+  .fg textarea{min-height:115px}
+  .btn-send{background:var(--accent);color:#fff;border:none;padding:.82rem;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:opacity .2s,transform .2s;width:100%}
+  .btn-send:hover{opacity:.88;transform:translateY(-1px)}
+
+  /* FOOTER */
+  footer{text-align:center;padding:2.2rem 5%;border-top:1px solid var(--border);color:var(--muted);font-size:.8rem}
+  footer a{color:var(--accent);text-decoration:none}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:translateY(0)}
+
+  /* RESPONSIVE */
+  @media(max-width:820px){
+    .nav-links{display:none}
+    .hamburger{display:flex}
+    .skills-intro,.about-grid,.contact-grid{grid-template-columns:1fr;gap:2rem}
+    .hero-stats{gap:1.5rem}
+    .svc-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:480px){
+    .hero-btns{flex-direction:column}
+    .btn{justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="logo">Zainul<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="#skills">Keahlian</a></li>
+    <li><a href="#services">Layanan</a></li>
+    <li><a href="#experience">Pengalaman</a></li>
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#contact" class="nav-cta">Hubungi Saya</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu(this)" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="blob"></div>
+  <div class="blob2"></div>
+  <div class="badge">✦ Tersedia untuk Peluang Baru</div>
+  <h1 class="hero-title">Muhamad<br><span class="blue">Zainul Umam</span></h1>
+  <p class="hero-role"><strong>IT Support & Hardware Specialist</strong> &nbsp;·&nbsp; Malang, Jawa Timur</p>
+  <p class="hero-desc">Lebih dari 5 tahun pengalaman di bidang perbaikan hardware, IT support, dan pengelolaan infrastruktur IT — dibangun dari pengalaman nyata di lapangan, bukan sekadar teori.</p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn btn-solid">💬 Diskusi Kerjasama</a>
+    <a href="https://www.linkedin.com/in/muhamad-zainul-umam/" target="_blank" class="btn btn-ghost">🔗 LinkedIn Profile</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-val">5<sup>+</sup></div><div class="stat-lbl">Tahun Pengalaman IT</div></div>
+    <div><div class="stat-val">3<sup>yr</sup></div><div class="stat-lbl">Kepala Teknisi</div></div>
+    <div><div class="stat-val">30<sup>%</sup></div><div class="stat-lbl">Lebih Cepat dari Standar</div></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-label">Keahlian Inti</div>
+  <div class="skills-intro">
+    <div>
+      <h2 class="sec-title reveal">Apa yang<br>Saya Kuasai</h2>
+      <p class="sec-desc reveal">Keahlian utama saya lahir dari lapangan — ribuan jam diagnosis dan perbaikan perangkat secara langsung.</p>
+      <div class="core-list">
+        <div class="core-item reveal">
+          <div class="core-icon">🔩</div>
+          <div>
+            <h4>Hardware Repair & Diagnostics</h4>
+            <p>Perbaikan Laptop, PC, dan Printer secara langsung. 3 tahun sebagai Kepala Teknisi di Doctor Computer dengan standar perbaikan 30% lebih cepat dari rata-rata.</p>
+          </div>
+        </div>
+        <div class="core-item reveal">
+          <div class="core-icon">🛠️</div>
+          <div>
+            <h4>IT Support & Help Desk Harian</h4>
+            <p>Troubleshooting software, OS, dan jaringan. Menjaga keandalan infrastruktur IT di lingkungan perusahaan secara mandiri sebagai single IT staff.</p>
+          </div>
+        </div>
+        <div class="core-item reveal">
+          <div class="core-icon">💾</div>
+          <div>
+            <h4>Backup Data & Keamanan Sistem</h4>
+            <p>Manajemen backup data rutin, recovery data, dan menjaga integritas serta keamanan sistem IT perusahaan.</p>
+          </div>
+        </div>
+        <div class="core-item reveal">
+          <div class="core-icon">📦</div>
+          <div>
+            <h4>Pengadaan & Manajemen Aset IT</h4>
+            <p>Pengadaan perangkat, inventarisasi aset IT, serta pengelolaan dokumen digital dan manajemen data terorganisir.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" style="padding-top:.5rem">
+      <div class="skill-group">
+        <div class="skill-group-title">Hard Skills Utama</div>
+        <div class="tag-row">
+          <span class="tag hi">Hardware Repair</span>
+          <span class="tag hi">Diagnostics</span>
+          <span class="tag hi">Software Troubleshooting</span>
+          <span class="tag hi">Printer Support</span>
+          <span class="tag hi">IT Support</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Data & Administrasi</div>
+        <div class="tag-row">
+          <span class="tag hi2">Excel (Advanced)</span>
+          <span class="tag hi2">Word (Advanced)</span>
+          <span class="tag hi2">PowerPoint (Advanced)</span>
+          <span class="tag">Backup & Recovery</span>
+          <span class="tag">Manajemen Aset IT</span>
+          <span class="tag">Validasi Data</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Jaringan & Sistem</div>
+        <div class="tag-row">
+          <span class="tag">Jaringan Dasar</span>
+          <span class="tag">Windows OS</span>
+          <span class="tag">Manajemen Dokumen Digital</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Soft Skills</div>
+        <div class="tag-row">
+          <span class="tag">Problem Solving</span>
+          <span class="tag">Komunikasi Efektif</span>
+          <span class="tag">Kerja Tim</span>
+          <span class="tag">Lintas Divisi</span>
+          <span class="tag">Manajemen Waktu</span>
+          <span class="tag">Self-Learning</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Pendukung (AI-assisted)</div>
+        <div class="tag-row">
+          <span class="tag">WordPress</span>
+          <span class="tag">HTML/CSS</span>
+          <span class="tag">Flutter (arahan & QA)</span>
+          <span class="tag">SEO Dasar</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="sec-label">Apa yang saya tawarkan</div>
+  <h2 class="sec-title reveal">Layanan Saya</h2>
+  <p class="sec-desc reveal">Kombinasi keahlian lapangan dan kemampuan belajar mandiri untuk memberikan solusi IT yang praktis dan berdampak nyata.</p>
+  <div class="svc-grid">
+    <div class="svc-card reveal">
+      <div class="svc-icon">🔧</div>
+      <h3>IT Support & Hardware</h3>
+      <ul>
+        <li>Diagnosis & perbaikan Laptop / PC</li>
+        <li>Perawatan dan perbaikan Printer</li>
+        <li>Troubleshooting software & OS</li>
+        <li>Jaringan komputer dasar</li>
+        <li>Penyusunan SOP Teknis</li>
+      </ul>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-icon">💾</div>
+      <h3>Data & Infrastruktur</h3>
+      <ul>
+        <li>Backup data & disaster recovery</li>
+        <li>Manajemen aset & inventaris IT</li>
+        <li>Digitalisasi dokumen ke cloud</li>
+        <li>Validasi & integritas data</li>
+        <li>Keamanan sistem dasar</li>
+      </ul>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-icon">🌐</div>
+      <h3>Web & Digitalisasi</h3>
+      <ul>
+        <li>Setup & pengelolaan website</li>
+        <li>Konfigurasi Domain & Hosting</li>
+        <li>Optimasi SEO dasar</li>
+        <li>Migrasi WordPress → HTML</li>
+      </ul>
+      <p class="svc-note">💡 Dikerjakan otodidak dengan bantuan AI — cocok untuk skala UMKM & perusahaan kecil.</p>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-icon">📊</div>
+      <h3>Administrasi & Kolaborasi</h3>
+      <ul>
+        <li>Pengolahan data Excel (Advanced)</li>
+        <li>Pembuatan laporan & presentasi</li>
+        <li>Dukungan lintas divisi</li>
+        <li>Manajemen dokumen digital</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-label">Perjalanan Karier</div>
+  <h2 class="sec-title reveal">Pengalaman Kerja</h2>
+  <p class="sec-desc reveal">Dibangun dari pengalaman nyata di lapangan — dari teknisi lapangan hingga menjadi satu-satunya pilar IT di perusahaan.</p>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-dot now">💼</div>
+      <div class="tl-body">
+        <div class="tl-meta">
+          <span class="tl-date">2024 — Sekarang</span>
+          <span class="tl-co">KBPR Amanah · Malang</span>
+        </div>
+        <h3>Staf IT — Single-Handed IT Operations</h3>
+        <p>Bertanggung jawab penuh atas keseluruhan operasional IT perusahaan sebagai satu-satunya staf IT. Mencakup troubleshooting harian, backup data, pengadaan aset IT, pengelolaan website perusahaan, dan pengembangan aplikasi internal untuk efisiensi operasional Account Officer. Aktif berkolaborasi lintas divisi untuk mendukung pelaporan, validasi data, dan administrasi umum.</p>
+        <div class="tl-tags">
+          <span class="tl-tag">IT Infrastructure</span>
+          <span class="tl-tag">Backup & Recovery</span>
+          <span class="tl-tag">Asset Management</span>
+          <span class="tl-tag">Web Management</span>
+          <span class="tl-tag">Cross-Division Support</span>
+        </div>
+      </div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot">🖥️</div>
+      <div class="tl-body">
+        <div class="tl-meta">
+          <span class="tl-date">2019 — 2023</span>
+          <span class="tl-co">Doctor Computer · ~4 Tahun</span>
+        </div>
+        <h3>Teknisi & Kepala Toko</h3>
+        <p>Memulai karier sebagai teknisi dan berkembang menjadi Kepala Teknisi sekaligus pengelola operasional toko harian. Menangani diagnosis dan perbaikan Laptop, PC, dan Printer secara langsung. Berhasil menstabilkan proses perbaikan dengan standar kecepatan 30% di atas rata-rata, serta dipercaya menangani klien dari kalangan institusi dan korporat.</p>
+        <div class="tl-tags">
+          <span class="tl-tag">Hardware Repair</span>
+          <span class="tl-tag">Laptop & PC</span>
+          <span class="tl-tag">Printer Support</span>
+          <span class="tl-tag">Store Operations</span>
+          <span class="tl-tag">Team Lead</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-label">Lebih Jauh Tentang Saya</div>
+  <div class="about-grid">
+    <div class="about-body">
+      <h2 class="sec-title reveal">Profesional IT yang<br>Jujur & Berorientasi Solusi</h2>
+      <p class="reveal">Saya adalah profesional IT dengan lebih dari 5 tahun pengalaman di bidang technical support, perbaikan hardware & software, serta pengelolaan infrastruktur IT. Karier saya dibangun dari pengalaman nyata di lapangan — dimulai sebagai Teknisi & Kepala Toko di Doctor Computer selama hampir 4 tahun.</p>
+      <p class="reveal"><strong>Keahlian inti saya adalah perbaikan hardware</strong> — Laptop, PC, dan Printer — yang diasah selama ribuan jam kerja langsung. Saat ini saya menjabat sebagai Staf IT di KBPR Amanah, dengan tanggung jawab menjaga keandalan infrastruktur IT perusahaan secara mandiri.</p>
+      <p class="reveal">Saya juga terus belajar secara otodidak — termasuk web management, digitalisasi sistem, dan pengembangan aplikasi sederhana dengan bantuan AI. Saya percaya bahwa kemampuan mengarahkan dan memanfaatkan teknologi AI dengan tepat adalah keterampilan nyata di era modern.</p>
+      <div class="honesty-box reveal">
+        <h4>💡 Pendekatan Terbuka & Jujur</h4>
+        <p>Kemampuan web dan aplikasi saya dikembangkan secara otodidak dengan bantuan AI — bukan keahlian coding murni. Peran saya adalah mengarahkan, merangkai, mendiagnosa, dan memastikan hasilnya sesuai kebutuhan. Transparansi ini adalah bagian dari integritas profesional saya.</p>
+      </div>
+    </div>
+    <div class="about-side reveal">
+      <div class="info-card">
+        <h4>Info Cepat</h4>
+        <div class="info-row"><span>Lokasi</span><span>Malang, Jawa Timur</span></div>
+        <div class="info-row"><span>Pengalaman</span><span>5+ Tahun</span></div>
+        <div class="info-row"><span>Spesialisasi</span><span>Hardware & IT Support</span></div>
+        <div class="info-row"><span>Status</span><span style="color:var(--accent2)">✓ Open to Work</span></div>
+      </div>
+      <div class="info-card">
+        <h4>Nilai yang Saya Pegang</h4>
+        <div class="info-row"><span>Orientasi</span><span>Solusi Praktis</span></div>
+        <div class="info-row"><span>Belajar</span><span>Mandiri & Adaptif</span></div>
+        <div class="info-row"><span>Kerja</span><span>Lintas Divisi</span></div>
+        <div class="info-row"><span>Komunikasi</span><span>Terbuka & Jujur</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-label">Mari Berkolaborasi</div>
+  <h2 class="sec-title reveal">Hubungi Saya</h2>
+  <div class="contact-grid">
+    <div class="reveal">
+      <p class="sec-desc">Terbuka untuk posisi IT Support, peluang freelance, maupun diskusi teknis. Saya siap merespons dengan cepat.</p>
+      <div class="contact-links">
+        <a href="mailto:zainul.muhamad007@gmail.com" class="clink">
+          <span class="clink-icon">✉️</span>
+          <div><span class="clink-lbl">Email</span><span class="clink-val">zainul.muhamad007@gmail.com</span></div>
+        </a>
+        <a href="https://www.linkedin.com/in/muhamad-zainul-umam/" target="_blank" class="clink">
+          <span class="clink-icon">💼</span>
+          <div><span class="clink-lbl">LinkedIn</span><span class="clink-val">muhamad-zainul-umam</span></div>
+        </a>
+        <div class="clink" style="cursor:default">
+          <span class="clink-icon">📍</span>
+          <div><span class="clink-lbl">Lokasi</span><span class="clink-val">Malang, Jawa Timur, Indonesia</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="form">
+        <div class="fg"><label>Nama Lengkap</label><input type="text" id="f-name" placeholder="Budi Santoso"></div>
+        <div class="fg"><label>Email</label><input type="email" id="f-email" placeholder="budi@perusahaan.com"></div>
+        <div class="fg"><label>Pesan</label><textarea id="f-msg" placeholder="Halo Zainul, saya ingin berdiskusi mengenai..."></textarea></div>
+        <button class="btn-send" onclick="sendMsg()">Kirim Pesan →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <strong style="color:var(--text)">M. Zainul Umam</strong> — IT Support & Hardware Specialist · Malang, Indonesia</p>
+  <p style="margin-top:.4rem">
+    <a href="mailto:zainul.muhamad007@gmail.com">zainul.muhamad007@gmail.com</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.linkedin.com/in/muhamad-zainul-umam/" target="_blank">LinkedIn</a>
+  </p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) setTimeout(() => e.target.classList.add('in'), i * 55);
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.background =
+      window.scrollY > 40 ? 'rgba(9,9,14,.96)' : 'rgba(9,9,14,.88)';
+  });
+
+  // Mobile menu
+  let menuOpen = false;
+  function toggleMenu(btn) {
+    menuOpen = !menuOpen;
+    const ul = document.querySelector('.nav-links');
+    ul.style.cssText = menuOpen
+      ? 'display:flex;flex-direction:column;position:fixed;top:60px;left:0;right:0;background:rgba(9,9,14,.97);padding:2rem 5%;gap:1.5rem;border-bottom:1px solid rgba(255,255,255,.07);z-index:499'
+      : '';
+    const [s1,s2,s3] = btn.querySelectorAll('span');
+    s1.style.transform = menuOpen ? 'rotate(45deg) translate(5px,5px)' : '';
+    s2.style.opacity   = menuOpen ? '0' : '';
+    s3.style.transform = menuOpen ? 'rotate(-45deg) translate(5px,-5px)' : '';
+  }
+
+  // Contact form → mailto
+  function sendMsg() {
+    const name  = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const msg   = document.getElementById('f-msg').value.trim();
+    if (!name || !email || !msg) { alert('Mohon lengkapi semua kolom terlebih dahulu.'); return; }
+    const sub  = encodeURIComponent('Peluang Kerjasama dari ' + name);
+    const body = encodeURIComponent('Halo Zainul,\n\n' + msg + '\n\n— ' + name + '\n' + email);
+    window.open('mailto:zainul.muhamad007@gmail.com?subject=' + sub + '&body=' + body);
+  }
+</script>
+</body>
+</html>
